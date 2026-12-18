@@ -1,0 +1,24 @@
+<!doctype html><html lang="ms"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MeowMemo Live • Suara si bulus</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4eb;color:#153e38;font:16px/1.5 system-ui}main{max-width:580px;margin:auto;padding:18px}header{display:flex;align-items:center;justify-content:space-between;font-size:24px;letter-spacing:-1px;font-weight:850;margin-bottom:18px}small{font:13px/1.5 system-ui;letter-spacing:0}section{background:#16443d;color:#fff9e9;text-align:center;border-radius:28px;padding:22px 14px}h1,h2{letter-spacing:-1px;line-height:1.18;margin:10px 0}h1{font-size:30px}p{margin:12px 0}svg{width:115px}button{font:inherit;font-size:15px;font-weight:650;padding:12px 15px;border:0;border-radius:20px;background:#ffb67d;color:#143a34;cursor:pointer;margin:3px}#upload{background:#ffffff20;color:white}button:disabled{opacity:.5}article{padding:18px;background:white;border-radius:24px;margin:14px 0}article button{background:#e6f2ea;font-size:14px}video,canvas{width:100%;max-width:340px;aspect-ratio:1;object-fit:cover;border-radius:20px}audio{width:100%}#status{color:#bfebda}#say{background:#16443d;color:white}#vis{font-size:14px}summary{cursor:pointer;font-weight:bold}a{color:inherit}
+#live{width:96%;font-size:18px;padding:16px;margin:8px auto;background:#ffb67d}#rec,#upload{background:transparent;color:#e1efe7;font-size:14px;padding:10px}#meter{width:85%;height:7px;accent-color:#ffb67d}#caption{font-size:21px;font-weight:bold;margin:6px}#faceStatus{display:block;color:#c1e6d3}#status{margin:8px}body.on h1,body.on #guide,body.on #rec,body.on #upload{display:none}body.on #live{background:#ffe0d4}body.on section{padding:12px}body.on video{max-height:42vh;width:auto;max-width:100%}#voice{accent-color:#ffb67d}#heard{font-size:12px;letter-spacing:1px;color:#ffcb9c}
+</style><main><header>MeowMemo <small>● &nbsp; Analisis di peranti</small></header>
+<section>
+<svg viewBox="0 0 180 130" aria-hidden="true"><path fill="#ffb67d" d="M25 67Q16 -9 33 6L67 29Q90 23 113 29L147 6Q164 -9 155 67C189 144 -9 144 25 67"/><path fill="#fff1cf" d="M90 75C39 50 27 119 90 124C153 119 141 50 90 75"/><g stroke="#173b35" stroke-width="5" fill="none" stroke-linecap="round"><path d="M50 67q8 -12 16 0M114 67q8 -12 16 0M78 91q6 8 12 -1q6 9 12 1M87 84h6l-3 4zM39 84L7 78M39 94L9 99M141 84l32 -6M141 94l30 5"/></g><path d="M74 28l5 17 5 -18 6 23 6 -23 5 18 5 -17" fill="#d57540"/></svg>
+<video id="vid" muted playsinline hidden></video><canvas hidden id="shot" width="240" height="240"></canvas>
+<h1>Apa si bulus cakap?</h1>
+<small id="guide">Pastikan muka tegak di tengah gambar. Tekan Mula Live sekali. Setiap kali si bulus mengiau, tekaan akan muncul selepas bunyi reda.</small>
+<p id="status" role="status">Live tanpa simpan rakaman</p>
+<div id="panel" hidden><progress id="meter" max="1" value="0" aria-label="Aras mikrofon"></progress><small id="faceStatus"></small><div id="heard"></div><div id="caption" aria-live="polite"></div><label><input type="checkbox" id="voice"> Bacakan tekaan dalam BM</label></div>
+<button id="live">▶ &nbsp; Mula Live</button>
+<button id="rec">● Rakam 6 saat</button><button id="upload">↑ Pilih fail</button><input id="pick" type="file" accept="video/*,audio/*" hidden>
+</section>
+<article id="out" hidden><small>TAFSIRAN KREATIF • BUKAN TERJEMAHAN LITERAL</small>
+<h2 id="line"></h2><p id="context"></p><div id="vis"></div><audio controls id="clip"></audio>
+<button id="say">▶ Baca ayat</button><button id="replay" hidden>Ulang video</button></article>
+<article><b>Cuba suara kucing sebenar</b><p><small>Tiga contoh audio daripada set latihan CatMeows. Label menunjukkan situasi asal.</small></p>
+<button>Sikat bulu</button><button>Tunggu makan</button><button>Sendirian</button></article>
+<details><summary>Bagaimana ia berfungsi?</summary><p>Model membandingkan bunyi dengan tiga situasi. Ia boleh tersilap walaupun bunyi jelas. Ujian pada kucing berasingan mencapai 54% untuk pilihan teratas sebelum tapisan. Bunyi lain juga boleh mendapat padanan.</p>
+<p>Kotak jingga dan hijau menandakan anggaran kawasan mulut dan mata. Perubahan imej ketika bunyi aktif boleh berpunca daripada kepala atau cahaya. Sistem tidak menentukan emosi atau mengesahkan sumber bunyi. Ayat kreatif berdasarkan audio sahaja.</p>
+<small>Data <a href="https://doi.org/10.5281/zenodo.4008297">CatMeows</a> © Ludovico, Ntalampiras, Presti, Cannas, Battini & Mattiello (2020), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Model dilatih daripada ciri audio. Pengesan muka OpenCV oleh Joseph Howse. Suara bacaan mengikut sokongan peranti.</small></details></main>
+<script>

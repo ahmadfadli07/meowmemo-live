@@ -1,0 +1,8 @@
+# Privasi MeowMemo Live
+
+- Live bermula apabila pengguna menekan butang dan memberi izin. Kamera dan mikrofon digunakan untuk memproses imej serta bunyi dalam pelayar.
+- Kod aplikasi tidak menghantar audio, video atau fail pilihan pengguna ke pelayan. Live menggunakan penimbal sementara dalam memori. Tiada sejarah rakaman disimpan oleh aplikasi.
+- Mod rakaman menyediakan klip sementara untuk ulang tayang. Muat semula atau tutup tab untuk membuang sesi. Fail asal yang dipilih daripada peranti kekal di peranti.
+- Bacaan suara pilihan menggunakan perkhidmatan sintesis suara pelayar. Bergantung pada peranti, teks tekaan mungkin diproses dalam talian. Biarkan pilihan ini dimatikan jika tidak mahu menggunakan perkhidmatan suara.
+- Penyedia hos boleh menerima maklumat permintaan web biasa seperti alamat IP. Aplikasi tidak memasang penjejak analitik sendiri.
+- Hentikan Live untuk menutup kamera dan mikrofon. Kebenaran yang pernah diberi boleh ditarik balik melalui tetapan laman dalam pelayar.
