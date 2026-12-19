@@ -6,3 +6,4 @@
 - Bacaan suara pilihan menggunakan perkhidmatan sintesis suara pelayar. Bergantung pada peranti, teks tekaan mungkin diproses dalam talian. Biarkan pilihan ini dimatikan jika tidak mahu menggunakan perkhidmatan suara.
 - Penyedia hos boleh menerima maklumat permintaan web biasa seperti alamat IP. Aplikasi tidak memasang penjejak analitik sendiri.
 - Hentikan Live untuk menutup kamera dan mikrofon. Kebenaran yang pernah diberi boleh ditarik balik melalui tetapan laman dalam pelayar.
+- Untuk kegunaan offline, pelayar menyimpan salinan kod, model, contoh audio, ikon dan manifest. Cache ini tidak mengandungi rakaman pengguna.

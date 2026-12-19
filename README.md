@@ -4,6 +4,12 @@
 
 Aplikasi web Bahasa Melayu yang membandingkan bunyi kucing dengan tiga situasi dalam dataset CatMeows. Kamera memantau perubahan di sekitar mata dan mulut. Ayat yang muncul ialah tekaan kreatif berdasarkan bunyi.
 
+## Pasang sebagai aplikasi telefon
+
+Buka pautan awam dalam pelayar dan tekan **Pasang app**. Pada Android, buka menu Chrome → Add to Home screen → Install. Pada iPhone, pilih Safari → Share → Add to Home Screen → Open as Web App → Add.
+
+Buka sekali dengan internet selepas pemasangan dan tunggu **Sedia untuk offline**. Jika storan pelayar dipadam, buka semula dengan internet. Bacaan suara mungkin memerlukan sambungan.
+
 ## Isyarat visual semasa Live
 
 Tandakan **Kamera sahaja tanpa mikrofon** untuk memerhati kucing senyap. Pastikan muka dan dada kelihatan. Kotak hijau menunjukkan muka. Kotak jingga bermula di bawah muka. Sentuh dada atau sisi badan jika kotak tersasar. Jika kamera bergerak, stabilkan dan pilih semula.
@@ -48,6 +54,6 @@ Fail `index.html` mengandungi semua keperluan aplikasi. Tiada API key diperlukan
 python3 -m http.server 8000
 ```
 
-Edit `page` untuk paparan, `app.js` untuk Live dan rakaman, `features.js` untuk audio dan `face.js` untuk kamera. Jalankan `python3 build.py` selepas perubahan dan commit semula `index.html`. Lihat [panduan latihan](MODEL.md) untuk menjana semula model.
+Edit `page` untuk paparan, `app.js` untuk Live dan rakaman, `features.js` untuk audio dan `face.js` untuk kamera. Jalankan `python3 build.py` selepas perubahan dan commit semula `index.html` dan `sw.js`. Untuk PWA, hoskan kedua-dua fail bersama `manifest.webmanifest` dan semua ikon PNG di direktori HTTPS yang sama. Lihat [panduan latihan](MODEL.md) untuk menjana semula model.
 
 Untuk GitHub Pages, pilih Settings → Pages → Deploy from a branch → main → / (root). Laman awam yang dipautkan di atas dihoskan secara berasingan. Perubahan repo tidak mengemas kini laman tersebut secara automatik.
