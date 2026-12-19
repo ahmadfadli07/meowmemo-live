@@ -1,4 +1,4 @@
-const prefix='meowmemo-'+self.registration.scope+'-',version=prefix+'94853f4ad5014611'
+const prefix='meowmemo-'+self.registration.scope+'-',version=prefix+'0b68ada1595ad85d'
 const assets=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png']
 const resolve=name=>new URL(name,self.registration.scope).href
 self.addEventListener('install',e=>e.waitUntil((async()=>{

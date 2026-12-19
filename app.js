@@ -90,7 +90,7 @@ function classify(f){
 let session=null
 function stopLive(note='Live dihentikan.'){
  const s=session;if(!s)return
- $('faceBox').hidden=$('bodyBox').hidden=true;$('silent').hidden=false;session=null;clearInterval(s.interval);window.speechSynthesis?.cancel()
+ $('faceBox').hidden=$('bodyBox').hidden=true;$('silent').hidden=false;session=null;clearTimeout(s.limit);clearTimeout(s.responseTimer);clearTimeout(s.readTimer);s.sourceVoice?.stop();$('dialogue').textContent='';$('words').value='';clearInterval(s.interval);window.speechSynthesis?.cancel()
  s.media?.getTracks().forEach(t=>t.stop())
  if(s.node){s.node.disconnect();if(s.node.port)s.node.port.onmessage=null}
  s.ctx?.close().catch(()=>{})
@@ -99,6 +99,7 @@ function stopLive(note='Live dihentikan.'){
  document.body.classList.remove('on');$('panel').hidden=true;$('live').innerHTML=liveLabel;busy(false);msg(note)
 }
 function feed(s,x){
+ if(session===s&&s.turn==='record')return captureReply(s,x)
  if(session!==s||s.talking||performance.now()<s.muteUntil)return
  let rms=Math.sqrt(x.reduce((a,b)=>a+b*b,0)/x.length)
  $('meter').value=Math.min(1,rms*12)
@@ -117,11 +118,13 @@ function feed(s,x){
  const {sure,k}=classify(f)
  $('heard').textContent='TEKAAN AUDIO TERAKHIR · '+new Date().toLocaleTimeString('ms-MY')
  $('caption').textContent=sure?lines[k]:'Belum pasti'
+ if(s.listenUntil>performance.now())s.responded=true
+ logTurn('Tekaan audio',sure?lines[k]:'Belum pasti')
  if(sure&&$('voice').checked&&window.speechSynthesis){
-  const u=new SpeechSynthesisUtterance(lines[k]);u.lang='ms-MY';s.talking=true
+  const u=new SpeechSynthesisUtterance(lines[k]);u.lang='ms-MY';s.talking=true;replyUI(s)
   msg('Membaca • Mikrofon dijeda')
-  function resume(){if(session===s&&s.talking){s.talking=false;s.muteUntil=performance.now()+400;msg('● Live · Mendengar…')}}
-  u.onend=u.onerror=resume;speechSynthesis.speak(u);setTimeout(resume,8000)
+  function resume(){if(session===s&&s.talking&&!s.turn){s.talking=false;replyUI(s);s.muteUntil=performance.now()+400;msg('● Live · Mendengar…')}}
+  u.onend=u.onerror=()=>{clearTimeout(s.readTimer);resume()};s.readTimer=setTimeout(()=>{if(session===s&&s.talking&&!s.turn){speechSynthesis.cancel();resume()}},8000);speechSynthesis.speak(u)
  }
 }
 // Send mono 64 ms windows to the classifier. No MediaRecorder in Live.
@@ -159,6 +162,7 @@ $('live').onclick=async()=>{
   $('signal').textContent='Mencari gerakan…';$('caption').hidden=$('meter').hidden=$('voice').parentElement.hidden=silent
   $('panel').hidden=false;$('caption').textContent='Menunggu meow…';$('heard').textContent='';$('faceStatus').textContent='Mencari muka…'
   document.body.classList.add('on');msg(silent?'● Live · Kamera sahaja':'● Live · Mendengar…')
+  initReply(s)
   s.interval=setInterval(()=>trackFace(s),220)
  }catch(e){if(session===s)stopLive('Live gagal. Buka di HTTPS atau localhost dan benarkan kamera serta mikrofon.')}
 }

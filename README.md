@@ -10,6 +10,12 @@ Buka pautan awam dalam pelayar dan tekan **Pasang app**. Pada Android, buka menu
 
 Buka sekali dengan internet selepas pemasangan dan tunggu **Sedia untuk offline**. Jika storan pelayar dipadam, buka semula dengan internet. Bacaan suara mungkin memerlukan sambungan.
 
+## Balas dalam Live
+
+Gunakan Mula Live dengan mikrofon aktif. Pilih Nada meow untuk meniru intonasi dalam bentuk bunyi sintetik atau Suara sendiri untuk main balik. Tekan Cakap, kemudian Tamat & main atau tunggu empat saat. Gunakan kelantangan rendah. Untuk mesej pendek, taip dan tekan Bacakan. Sintesis suara bergantung pada sokongan peranti.
+
+Pengelasan audio dijeda semasa giliran pengguna dan 550 ms selepas main balik. Aplikasi kemudian menandakan pemerhatian selama lapan saat dan terus mendengar. Empat catatan terbaru dipaparkan dalam sesi. Bunyi dan gerakan selepas panggilan tidak membuktikan niat atau kefahaman kucing. Mod kamera sahaja tidak memaparkan butang balas.
+
 ## Isyarat visual semasa Live
 
 Tandakan **Kamera sahaja tanpa mikrofon** untuk memerhati kucing senyap. Pastikan muka dan dada kelihatan. Kotak hijau menunjukkan muka. Kotak jingga bermula di bawah muka. Sentuh dada atau sisi badan jika kotak tersasar. Jika kamera bergerak, stabilkan dan pilih semula.

@@ -83,6 +83,7 @@ function trackFace(s){
  s.events=s.events.filter(e=>now-e.time<2000)
  const face=s.events.filter(e=>e.region),body=s.events.filter(e=>e.body)
  const pair=face.some(f=>body.some(m=>Math.abs(m.time-f.time)<1100))
+ if(!shake)observeReply(s,now,pair,face,body)
  let cue='Perhatikan si bulus…'
  if(shake)cue='Kamera atau latar bergerak. Stabilkan telefon.'
  else if(pair)cue='Muka dan badan bergerak hampir serentak. Mungkin ada isyarat.'

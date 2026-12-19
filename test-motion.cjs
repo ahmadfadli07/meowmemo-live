@@ -1,3 +1,4 @@
+function observeReply(){}
 // Run with node test-motion.cjs. Synthetic movement only.
 const assert=require('node:assert/strict')
 const $=()=>({style:{},addEventListener(){}})
