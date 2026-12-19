@@ -12,8 +12,8 @@ assert.deepEqual([p.u,p.v],[4,3])
 assert.equal(backgroundMoved(a,b),true)
 assert.equal(backgroundMoved(a,a),false)
 const sample=(e,m)=>({x:50,y:40,s:80,eyes:Array(160).fill(e),mouth:Array(160).fill(m),base:Array(160).fill(0)})
-assert.equal(regionChange(sample(0,0),sample(0,30)),'mulut')
-assert.equal(regionChange(sample(0,0),sample(25,0)),'kedua-dua mata')
+assert.equal(regionChange(sample(0,0),sample(0,30)),'mouth')
+assert.equal(regionChange(sample(0,0),sample(25,0)),'both eyes')
 assert.equal(regionChange(sample(0,0),sample(0,0)),'')
 console.log('Motion checks passed')
 const ui={},video={readyState:4},session={events:[],count:0}
@@ -29,5 +29,5 @@ for(let y=127;y<176;y++)for(let x=65;x<116;x++){
 }
 face=sample(25,0)
 trackFace(session)
-assert.match(ui.signal.textContent,/serentak/)
+assert.match(ui.signal.textContent,/simultaneously/)
 console.log(ui.signal.textContent)

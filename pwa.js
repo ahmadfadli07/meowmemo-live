@@ -15,7 +15,7 @@ $('install').onclick=async()=>{
 }
 let readyOffline=false
 function connection(){
- $('net').textContent='Analisis di peranti · '+(readyOffline?(navigator.onLine?'Sedia untuk offline':'Mod offline'):(navigator.onLine?'Dalam talian':'Tiada internet'))
+ $('net').textContent='On-device analysis · '+(readyOffline?(navigator.onLine?'Ready for offline use':'Offline mode'):(navigator.onLine?'Online':'No internet'))
 }
 window.addEventListener('online',connection)
 window.addEventListener('offline',connection)

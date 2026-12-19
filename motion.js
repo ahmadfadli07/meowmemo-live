@@ -32,7 +32,7 @@ function regionChange(prev,r){
  let base=change('base')
  if(base>20)return ''
  const eyes=Math.min(change('eyes',0),change('eyes',1))>base+8,mouth=change('mouth')>base+9
- return eyes&&mouth?'mata dan mulut':eyes?'kedua-dua mata':mouth?'mulut':''
+ return eyes&&mouth?'eyes and mouth':eyes?'both eyes':mouth?'mouth':''
 }
 function markRegion(id,x,y,w,h){
  let e=$(id);e.hidden=false
@@ -84,13 +84,13 @@ function trackFace(s){
  const face=s.events.filter(e=>e.region),body=s.events.filter(e=>e.body)
  const pair=face.some(f=>body.some(m=>Math.abs(m.time-f.time)<1100))
  if(!shake)observeReply(s,now,pair,face,body)
- let cue='Perhatikan si bulus…'
- if(shake)cue='Kamera atau latar bergerak. Stabilkan telefon.'
- else if(pair)cue='Muka dan badan bergerak hampir serentak. Mungkin ada isyarat.'
- else if(face.length>=2)cue='Gerakan berulang di kawasan '+face.at(-1).region+'.'
- else if(body.length>=2)cue='Gerakan badan berulang. Perhatikan konteks.'
- else if(face.length)cue='Perubahan di kawasan '+face[0].region+'.'
- else if(body.length)cue='Kawasan badan bergerak.'
+ let cue='Watching your cat…'
+ if(shake)cue='Camera or background moved. Hold your phone steady.'
+ else if(pair)cue='Face and body moved nearly simultaneously. This may be a cue.'
+ else if(face.length>=2)cue='Repeated movement around the '+face.at(-1).region+'.'
+ else if(body.length>=2)cue='Repeated body movement. Observe the context.'
+ else if(face.length)cue='Change around the '+face[0].region+'.'
+ else if(body.length)cue='Body region moved.'
  $('signal').textContent=cue
- $('faceStatus').textContent=(r?'Muka dikesan':'Muka belum jelas')+' · '+(q?(q.manual?'Badan dipilih':'Badan dianggarkan'):'Sentuh badan kucing')
+ $('faceStatus').textContent=(r?'Face detected':'Face unclear')+' · '+(q?(q.manual?'Body selected':'Estimated body region'):'Tap your cat’s body')
 }

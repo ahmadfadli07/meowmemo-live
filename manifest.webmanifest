@@ -1,6 +1,6 @@
 {
- "name":"MeowMemo Live","short_name":"MeowMemo","lang":"ms",
- "description":"Perhatikan gerak muka dan badan si bulus serta dengar tekaan bunyi kucing.",
+ "name":"MeowMemo Live","short_name":"MeowMemo","lang":"en",
+ "description":"Observe your cat's face and body movements and listen to audio-based guesses.",
  "id":"./","start_url":"./","scope":"./","display":"standalone",
  "theme_color":"#f6f6fa","background_color":"#f6f6fa",
  "icons":[

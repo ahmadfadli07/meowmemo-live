@@ -39,7 +39,7 @@ function clearInput(s){
 }
 function replyUI(s){
  const recording=s.turn==='record'
- $('talk').textContent=recording?'■ Tamat & main':'● Cakap'
+ $('talk').textContent=recording?'■ Finish & play':'● Speak'
  $('talk').disabled=!!s.talking&&!recording
  $('mode').disabled=$('send').disabled=$('words').disabled=!!s.talking
  $('words').disabled=$('send').disabled=!!s.talking||!window.speechSynthesis
@@ -47,12 +47,12 @@ function replyUI(s){
 function initReply(s){
  $('reply').hidden=!s.ctx
  $('dialogue').textContent='';$('words').value=''
- $('cue').textContent='Cakap hingga 4 saat. Meow meniru nada sahaja. Guna volume rendah.'
+ $('cue').textContent='Speak for up to 4 seconds. Meows imitate tone only. Keep the volume low.'
  replyUI(s)
 }
 function logTurn(name,value){
  const p=document.createElement('p')
- p.className=name==='Kau'?'mine':'theirs'
+ p.className=name==='You'?'mine':'theirs'
  p.textContent=name+' · '+value
  const log=$('dialogue');log.append(p)
  while(log.children.length>4)log.firstChild.remove()
@@ -68,12 +68,12 @@ function listenAgain(s,error){
  clearTimeout(s.limit);s.turn=null;s.talking=false;s.sourceVoice=null;s.parts=null
  clearInput(s);s.muteUntil=performance.now()+550;s.events=[];s.frame=null
  s.listenUntil=error?0:s.muteUntil+8000
- $('cue').textContent=error||'Memerhati gerakan dan bunyi selama 8 saat…'
- msg('● Live · Mendengar…');replyUI(s)
+ $('cue').textContent=error||'Watching movement and listening for 8 seconds…'
+ msg('● Live · Listening…');replyUI(s)
  clearTimeout(s.responseTimer)
  if(!error)s.responseTimer=setTimeout(()=>{
   if(session===s&&!s.turn&&s.listenUntil){
-   $('cue').textContent=s.responded?'Boleh balas lagi.':'Tiada isyarat jelas. Boleh cuba lagi.'
+   $('cue').textContent=s.responded?'You can reply again.':'No clear cue. Try again.'
    s.listenUntil=0
   }
  },8600)
@@ -81,7 +81,7 @@ function listenAgain(s,error){
 }
 function captureReply(s,x){
  s.parts.push(x.slice());$('meter').value=Math.min(1,Math.max(...x.map(Math.abs))*3)
- $('cue').textContent='Cakap sekarang · '+Math.min(4,s.parts.length*.064).toFixed(1)+' s'
+ $('cue').textContent='Speak now · '+Math.min(4,s.parts.length*.064).toFixed(1)+' s'
  if(s.parts.length>=63)playTurn(s)
 }
 function playTurn(s){
@@ -91,7 +91,7 @@ function playTurn(s){
  s.parts.forEach((x,i)=>raw.set(x.subarray(0,raw.length-i*512),i*512))
  const synth=$('mode').value==='cat'
  const audio=synth?meow(raw):raw
- if(!audio||audio.length<1200||!audio.some(v=>Math.abs(v)>.004))return listenAgain(s,'Suara kurang jelas. Cuba cakap lebih dekat.')
+ if(!audio||audio.length<1200||!audio.some(v=>Math.abs(v)>.004))return listenAgain(s,'Voice unclear. Try speaking closer.')
  suspend(s,'play')
  try{
   const buf=s.ctx.createBuffer(1,audio.length,8000);buf.copyToChannel(audio,0)
@@ -99,9 +99,9 @@ function playTurn(s){
   const gain=s.ctx.createGain();gain.gain.value=synth?.65:.85
   source.connect(gain);gain.connect(s.ctx.destination)
   source.onended=()=>listenAgain(s);source.start()
-  logTurn('Kau',synth?'Meow sintetik':'Suara sendiri')
-  $('cue').textContent='Sedang dimainkan…';msg('Analisis audio dijeda')
- }catch{listenAgain(s,'Audio gagal dimainkan.')}
+  logTurn('You',synth?'Synthetic meow':'Your voice')
+  $('cue').textContent='Playing…';msg('Audio analysis paused')
+ }catch{listenAgain(s,'Audio playback failed.')}
 }
 $('talk').onclick=()=>{
  const s=session;if(!s?.ctx)return
@@ -109,7 +109,7 @@ $('talk').onclick=()=>{
  if(s.talking)return
  s.ctx.resume().catch(()=>{})
  suspend(s,'record');s.parts=[]
- msg('● Giliran kau');$('cue').textContent='Cakap sekarang…'
+ msg('● Your turn');$('cue').textContent='Speak now…'
  s.limit=setTimeout(()=>playTurn(s),4300)
 }
 $('phrase').onsubmit=e=>{
@@ -117,19 +117,19 @@ $('phrase').onsubmit=e=>{
  const s=session,text=$('words').value.trim()
  if(!s?.ctx||s.talking||!text||!window.speechSynthesis)return
  suspend(s,'speech')
- const u=new SpeechSynthesisUtterance(text);u.lang='ms-MY';u.volume=.7
+ const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.volume=.7
  let done=false
  function finish(error){if(done)return;done=true;listenAgain(s,error)}
- u.onend=()=>finish();u.onerror=()=>finish('Bacaan suara gagal. Cuba butang Cakap.')
- u.onstart=()=>{if(s===session&&!done){logTurn('Kau',text);$('words').value=''}}
- s.limit=setTimeout(()=>{finish('Bacaan tamat masa.');speechSynthesis.cancel()},16000)
- msg('Analisis audio dijeda');$('cue').textContent='Membacakan mesej…'
- try{speechSynthesis.speak(u)}catch{finish('Suara tidak tersedia.')}
+ u.onend=()=>finish();u.onerror=()=>finish('Speech playback failed. Try the Speak button.')
+ u.onstart=()=>{if(s===session&&!done){logTurn('You',text);$('words').value=''}}
+ s.limit=setTimeout(()=>{finish('Speech playback timed out.');speechSynthesis.cancel()},16000)
+ msg('Audio analysis paused');$('cue').textContent='Reading message…'
+ try{speechSynthesis.speak(u)}catch{finish('Speech is unavailable.')}
 }
 function observeReply(s,now,pair,face,body){
  if(!s.listenUntil||now<s.muteUntil||now>s.listenUntil||s.movement)return
  if(pair||face.length>=2||body.length>=2){
   s.responded=s.movement=true
-  logTurn('Pemerhatian',pair?'Muka dan badan bergerak':body.length>=2?'Badan bergerak berulang':'Kawasan muka berubah berulang')
+  logTurn('Observation',pair?'Face and body moved':body.length>=2?'Repeated body movement':'Repeated facial-region changes')
  }
 }
