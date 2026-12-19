@@ -21,3 +21,11 @@ differences during active audio are compared with a central reference strip.
 This does not prove mouth opening, emotional state or vocal source. Video observations
 do not train or change the audio classifier. No real paired video validation yet.
 
+
+## Visual cues in Live
+motion.js tracks an estimated chest patch or a user-selected point with a local
+texture search. Changes near both eyes or the mouth are compared with a reference
+strip. A 1.1 second coincidence rule links regional and body motion. Background
+patches screen for some global shifts. These are heuristics, not validated
+communication labels. A moving object, occlusion or lighting can cause errors.
+Run node test-motion.cjs for synthetic checks. Audio accuracy does not apply here.

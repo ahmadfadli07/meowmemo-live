@@ -4,6 +4,12 @@
 
 Aplikasi web Bahasa Melayu yang membandingkan bunyi kucing dengan tiga situasi dalam dataset CatMeows. Kamera memantau perubahan di sekitar mata dan mulut. Ayat yang muncul ialah tekaan kreatif berdasarkan bunyi.
 
+## Isyarat visual semasa Live
+
+Tandakan **Kamera sahaja tanpa mikrofon** untuk memerhati kucing senyap. Pastikan muka dan dada kelihatan. Kotak hijau menunjukkan muka. Kotak jingga bermula di bawah muka. Sentuh dada atau sisi badan jika kotak tersasar. Jika kamera bergerak, stabilkan dan pilih semula.
+
+Aplikasi membandingkan perubahan di sekitar kedua-dua mata dan mulut dengan gerakan kawasan badan dalam selang 1.1 saat. Isyarat dipaparkan selama kira-kira dua saat. Ini penjejakan kawasan imej, bukan pengesanan anatomi badan, kelipan atau niat yang disahkan. Mod rakaman kekal dengan analisis muka dan audio.
+
 ## Cuba dari telefon
 
 1. Buka [laman awam](https://meowmemo-live.ahmadfadli.chatgpt.site) dalam Chrome dan tekan **Mula Live**.

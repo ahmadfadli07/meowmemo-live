@@ -89,30 +89,13 @@ function classify(f){
 let session=null
 function stopLive(note='Live dihentikan.'){
  const s=session;if(!s)return
- session=null;clearInterval(s.interval);window.speechSynthesis?.cancel()
+ $('faceBox').hidden=$('bodyBox').hidden=true;$('silent').hidden=false;session=null;clearInterval(s.interval);window.speechSynthesis?.cancel()
  s.media?.getTracks().forEach(t=>t.stop())
  if(s.node){s.node.disconnect();if(s.node.port)s.node.port.onmessage=null}
  s.ctx?.close().catch(()=>{})
  video.pause();video.srcObject=null;video.hidden=true
  document.querySelector('svg').style.display=''
  document.body.classList.remove('on');$('panel').hidden=true;$('live').textContent='▶ Mula Live';busy(false);msg(note)
-}
-function trackFace(s){
- if(video.readyState<2)return
- const prev=s.face,r=observe(video,s.count++%5?prev:null)
- s.face=r
- if(!r){$('faceStatus').textContent='Muka belum dikesan • Audio aktif';return}
- let text='Muka dikesan'
- if(prev&&Math.abs(prev.x-r.x)+Math.abs(prev.y-r.y)+Math.abs(prev.s-r.s)<r.s*.15){
-  const diff=k=>r[k].reduce((a,v,i)=>a+Math.abs(v-prev[k][i]),0)/r[k].length
-  const base=diff('base')
-  if(base>32)text='Kamera atau kepala bergerak'
-  else{
-   const mouth=diff('mouth')>base+6,eyes=diff('eyes')>base+6
-   text+=' · '+(mouth&&eyes?'Kawasan mulut dan mata berubah':mouth?'Kawasan mulut berubah':eyes?'Kawasan mata berubah':'Tiada perubahan jelas')
-  }
- }
- $('faceStatus').textContent=text
 }
 function feed(s,x){
  if(session!==s||s.talking||performance.now()<s.muteUntil)return
@@ -149,16 +132,17 @@ const processor=`class Mic extends AudioWorkletProcessor{
 }registerProcessor('mic',Mic)`
 $('live').onclick=async()=>{
  if(session){stopLive();return}
- reset();const s=session={blocks:[],floor:.001,count:0,muteUntil:0}
- $('live').disabled=false;$('live').textContent='■ Hentikan Live';msg('Benarkan kamera dan mikrofon…')
+ reset();const silent=$('cameraOnly').checked;$('silent').hidden=true;const s=session={events:[],blocks:[],floor:.001,count:0,muteUntil:0}
+ $('live').disabled=false;$('live').textContent='■ Hentikan Live';msg(silent?'Benarkan kamera…':'Benarkan kamera dan mikrofon…')
  try{
-  s.ctx=new AudioContext({sampleRate:8000})
-  const running=s.ctx.resume();running.catch(()=>{})
-  const media=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,autoGainControl:false,noiseSuppression:false},video:{facingMode:{ideal:'environment'},width:{ideal:640}}})
+  if(!silent)s.ctx=new AudioContext({sampleRate:8000})
+  const running=s.ctx?.resume()||Promise.resolve();running.catch(()=>{})
+  const media=await navigator.mediaDevices.getUserMedia({audio:silent?false:{echoCancellation:true,autoGainControl:false,noiseSuppression:false},video:{facingMode:{ideal:'environment'},width:{ideal:640}}})
   if(session!==s){media.getTracks().forEach(t=>t.stop());return}
   s.media=media;media.getTracks().forEach(t=>t.onended=()=>{if(session===s)stopLive('Kamera atau mikrofon terputus.')})
   video.srcObject=media;video.hidden=false;document.querySelector('svg').style.display='none'
   await Promise.all([running,video.play()]);if(session!==s)return
+  if(!silent){
   s.source=s.ctx.createMediaStreamSource(media)
   const link=URL.createObjectURL(new Blob([processor],{type:'text/javascript'}))
   try{
@@ -170,8 +154,10 @@ $('live').onclick=async()=>{
    s.node=s.ctx.createScriptProcessor(512,1,1);s.node.onaudioprocess=e=>feed(s,e.inputBuffer.getChannelData(0).slice())
   }finally{URL.revokeObjectURL(link)}
   s.source.connect(s.node);s.node.connect(s.ctx.destination)
+  }
+  $('signal').textContent='Mencari gerakan…';$('caption').hidden=$('meter').hidden=$('voice').parentElement.hidden=silent
   $('panel').hidden=false;$('caption').textContent='Menunggu meow…';$('heard').textContent='';$('faceStatus').textContent='Mencari muka…'
-  document.body.classList.add('on');msg('● Live · Mendengar…')
+  document.body.classList.add('on');msg(silent?'● Live · Kamera sahaja':'● Live · Mendengar…')
   s.interval=setInterval(()=>trackFace(s),220)
  }catch(e){if(session===s)stopLive('Live gagal. Buka di HTTPS atau localhost dan benarkan kamera serta mikrofon.')}
 }
