@@ -22,7 +22,7 @@ window.addEventListener('offline',connection)
 if('serviceWorker' in navigator&&location.protocol!=='file:'){
  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(async()=>{
   await navigator.serviceWorker.ready
-  const cache=await caches.match(new URL('./index.html',location.href))
+  const cache=await caches.match(new URL('./',location.href))
   readyOffline=!!cache;connection()
  }).catch(connection)
 }

@@ -1,5 +1,5 @@
-const prefix='meowmemo-'+self.registration.scope+'-',version=prefix+'1fd58ebdba481216'
-const assets=['index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png']
+const prefix='meowmemo-'+self.registration.scope+'-',version=prefix+'653edecf5fa487cc'
+const assets=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png']
 const resolve=name=>new URL(name,self.registration.scope).href
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
@@ -13,7 +13,7 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET')return
  let url=new URL(e.request.url);url.search=''
- const key=url.href===resolve('./')?resolve('index.html'):url.href
+ const key=url.href===resolve('./')?resolve('./'):url.href
  if(!assets.some(name=>resolve(name)===key))return
  e.respondWith((async()=>{
   const hit=await (await caches.open(version)).match(key)
