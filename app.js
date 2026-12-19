@@ -1,10 +1,11 @@
 const $=id=>document.getElementById(id),video=$('vid'),canvas=$('shot'),msg=t=>$('status').textContent=t
+const liveLabel=$('live').innerHTML,recLabel=$('rec').innerHTML
 const labels=['disikat','menunggu makanan','bersendirian di tempat asing'],lines=['“Kau tengah sikat bulu aku ke?”','“Dah sampai waktu makan ke?”','“Ada sesiapa dekat sini?”']
 let stream,mr,url,timeout,phrase
 function busy(b){document.querySelectorAll('button').forEach(e=>e.disabled=b)}
 function reset(){
  busy(true);window.speechSynthesis?.cancel();$('out').hidden=true;canvas.hidden=true;video.pause();video.hidden=true;video.srcObject=null;video.removeAttribute('src');$('clip').pause();if(url)URL.revokeObjectURL(url)
- document.querySelector('svg').style.display='';msg('Sedang menganalisis…')
+ $('art').style.display='';msg('Sedang menganalisis…')
 }
 function waitFor(ev){return new Promise((resolve,reject)=>{
  let timer=setTimeout(()=>end(false),5000)
@@ -24,7 +25,7 @@ async function look(times){
   c.strokeStyle='white';c.strokeRect(x,y,s,s)
   c.strokeStyle='#ff9746';c.strokeRect(x+.32*s,y+.65*s,.36*s,.25*s)
   c.strokeStyle='#70ffbf';c.strokeRect(x+.14*s,y+.32*s,.72*s,.23*s)
-  canvas.hidden=false;document.querySelector('svg').style.display='none'
+  canvas.hidden=false;$('art').style.display='none'
   if(prev&&t-prev.t<.28&&Math.abs(x-prev.x)+Math.abs(y-prev.y)+Math.abs(s-prev.s)<.18*s){
    const delta=k=>r[k].reduce((a,v,i)=>a+Math.abs(v-prev[k][i]),0)/r[k].length
    let base=delta('base')
@@ -55,7 +56,7 @@ async function analyse(blob,isVideo){
    let ready=waitFor('loadeddata');video.src=url;video.preload='auto';await ready
    $('vis').textContent=await look(f.times);$('replay').hidden=false
   }catch{$('vis').textContent='Video tak dapat dianalisis. Hasil audio sahaja.'}
-  $('clip').src=url;$('out').hidden=false;msg('Analisis selesai ↓')
+  $('clip').src=url;$('out').hidden=false;$('out').scrollIntoView({block:'nearest'});msg('Analisis selesai ↓')
  }catch(e){msg(typeof e==='string'?e:'Audio tidak dapat dibaca. Cuba WebM dengan audio atau WAV.')}finally{busy(false)}
 }
 $('rec').onclick=async()=>{
@@ -63,16 +64,16 @@ $('rec').onclick=async()=>{
  reset()
  try{
   stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:640}},audio:true})
-  video.srcObject=stream;video.hidden=false;document.querySelector('svg').style.display='none';await video.play()
+  video.srcObject=stream;video.hidden=false;$('art').style.display='none';await video.play()
   let parts=[];mr=new MediaRecorder(stream);mr.ondataavailable=e=>parts.push(e.data)
-  mr.onstop=()=>{clearTimeout(timeout);stream.getTracks().forEach(t=>t.stop());$('rec').textContent='● Rakam 6 saat';analyse(new Blob(parts,{type:mr.mimeType}),true)}
+  mr.onstop=()=>{clearTimeout(timeout);stream.getTracks().forEach(t=>t.stop());$('rec').innerHTML=recLabel;analyse(new Blob(parts,{type:mr.mimeType}),true)}
   mr.start();msg('Merakam… berhenti automatik selepas 6 saat.');$('rec').disabled=false;$('rec').textContent='■ Berhenti'
   timeout=setTimeout(()=>{if(mr.state==='recording')mr.stop()},6000)
  }catch{stream?.getTracks().forEach(t=>t.stop());busy(false);msg('Semak izin kamera dan mikrofon di HTTPS atau pilih fail.')}
 }
 $('upload').onclick=()=>$('pick').click()
 $('pick').onchange=e=>{let b=e.target.files[0];if(b)analyse(b,b.type.startsWith('video/')||/\.(mp4|mov|webm)$/i.test(b.name));e.target.value=''}
-$('replay').onclick=()=>{canvas.hidden=true;document.querySelector('svg').style.display='none';video.hidden=false;video.currentTime=0;video.play();$('clip').currentTime=0;$('clip').play()}
+$('replay').onclick=()=>{canvas.hidden=true;$('art').style.display='none';video.hidden=false;video.currentTime=0;video.play();$('clip').currentTime=0;$('clip').play()}
 $('say').onclick=()=>{let u=new SpeechSynthesisUtterance(phrase);u.lang='ms-MY';u.onerror=()=>msg('Suara BM tidak tersedia. Baca teks di bawah.');speechSynthesis.cancel();speechSynthesis.speak(u)}
 document.querySelectorAll('article:last-of-type button').forEach((e,i)=>e.onclick=()=>analyse(new Blob([Uint8Array.from(atob(samples[i]),x=>x.charCodeAt(0))],{type:'audio/wav'}),false))
 
@@ -94,8 +95,8 @@ function stopLive(note='Live dihentikan.'){
  if(s.node){s.node.disconnect();if(s.node.port)s.node.port.onmessage=null}
  s.ctx?.close().catch(()=>{})
  video.pause();video.srcObject=null;video.hidden=true
- document.querySelector('svg').style.display=''
- document.body.classList.remove('on');$('panel').hidden=true;$('live').textContent='▶ Mula Live';busy(false);msg(note)
+ $('art').style.display=''
+ document.body.classList.remove('on');$('panel').hidden=true;$('live').innerHTML=liveLabel;busy(false);msg(note)
 }
 function feed(s,x){
  if(session!==s||s.talking||performance.now()<s.muteUntil)return
@@ -140,7 +141,7 @@ $('live').onclick=async()=>{
   const media=await navigator.mediaDevices.getUserMedia({audio:silent?false:{echoCancellation:true,autoGainControl:false,noiseSuppression:false},video:{facingMode:{ideal:'environment'},width:{ideal:640}}})
   if(session!==s){media.getTracks().forEach(t=>t.stop());return}
   s.media=media;media.getTracks().forEach(t=>t.onended=()=>{if(session===s)stopLive('Kamera atau mikrofon terputus.')})
-  video.srcObject=media;video.hidden=false;document.querySelector('svg').style.display='none'
+  video.srcObject=media;video.hidden=false;$('art').style.display='none'
   await Promise.all([running,video.play()]);if(session!==s)return
   if(!silent){
   s.source=s.ctx.createMediaStreamSource(media)

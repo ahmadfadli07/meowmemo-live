@@ -2,7 +2,7 @@
  "name":"MeowMemo Live","short_name":"MeowMemo","lang":"ms",
  "description":"Perhatikan gerak muka dan badan si bulus serta dengar tekaan bunyi kucing.",
  "id":"./","start_url":"./","scope":"./","display":"standalone",
- "theme_color":"#16443d","background_color":"#f6f4eb",
+ "theme_color":"#f6f6fa","background_color":"#f6f6fa",
  "icons":[
   {"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
   {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
